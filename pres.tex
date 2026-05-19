@@ -1,0 +1,288 @@
+
+\documentclass[10pt, russian]{beamer}
+
+% --- Настройки темы ---
+\usetheme{Madrid}
+\usecolortheme{whale}
+\beamertemplatenavigationsymbolsempty
+
+% --- Пакеты ---
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb, amsfonts, amsthm}
+\usepackage{tikz}
+\usepackage{qrcode}
+
+% --- Информация о презентации ---
+\title[Геометрические Теоремы]{Избранные теоремы геометрии}
+\subtitle{По материалам представленного сборника задач}
+\author{Презентация создана на основе курса}
+\date{\today}
+
+\begin{document}
+
+% Титульный слайд
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Слайд 1: Определители
+\begin{frame}{Определители}
+    \begin{block}{Определитель Вандермонда ($V_n$)}
+    Для матрицы $n \times n$ вида $a_{ij} = x_j^{i-1}$ верно:
+    \[ \det V_n = \prod_{1 \le i < j \le n} (x_j - x_i) \]
+    \end{block}
+
+    \vfill
+
+    \begin{block}{Неравенство Адамара}
+    Для матрицы, составленной из векторов-столбцов $x^1, \dots, x^n$:
+    \[ \left| \det (x^1, \dots, x^n) \right| \le \prod_{i=1}^n |x^i| \]
+    Равенство достигается тогда и только тогда, когда векторы попарно ортогональны.
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Эксперимент: неравенство Адамара в SageMath}
+
+    {\small Код на SageMath:}
+
+    \begin{semiverbatim}
+import random
+def check_hadamard(n=4):
+    A = matrix(RR, n, n, [random.gauss(0,1) for _ in range(n*n)])
+    lhs = abs(A.det())
+    rhs = prod(A.column(j).norm() for j in range(n))
+    return bool(lhs <= rhs + 1e-9), lhs, rhs
+
+for i in range(10):
+    ok, l, r = check_hadamard(4)
+    print(f"{i+1}: |det|={l:.4f}, prod={r:.4f}, OK={ok}")
+    \end{semiverbatim}
+
+    \begin{alertblock}{Вывод}
+        Во всех случаях $|\det A| \le \prod_i \|x^i\|$. 
+        
+        Равенство достигается только при ортогональных столбцах.
+    \end{alertblock}
+\end{frame}
+
+% Слайд 2: Ранг и системы уравнений
+\begin{frame}{Линейные уравнения и Ранг}
+    \begin{theorem}[Кронекера — Капелли]
+    Система $Ax = b$ разрешима тогда и только тогда, когда ранг матрицы коэффициентов $A$ совпадает с рангом расширенной матрицы $[A|b]$.
+    \end{theorem}
+
+    \vfill
+
+    \begin{block}{Эквивалентность определений ранга}
+    Ранг матрицы $A$ может быть определен тремя эквивалентными способами:
+    \begin{enumerate}
+        \item Максимальное число линейно независимых строк (столбцов).
+        \item Максимальный порядок отличного от нуля минора.
+        \item Размерность образа линейного отображения $A(\mathbb{R}^n)$.
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+% Слайд 3: Многомерные тела
+% \begin{frame}{Геометрия многомерных тел}
+%     \begin{block}{Характеристика Эйлера}
+%     Для правильных $n$-мерных многогранников (симплекса, куба, октаэдра) альтернированная сумма числа $i$-мерных граней $v_i$ в $\mathbb{R}^4$ равна:
+%     \[ v_0 - v_1 + v_2 - v_3 = 0 \]
+%     (С учетом самого тела как 4-мерной грани, общая эйлерова характеристика равна 2 в соответствующих размерностях).
+%     \end{block}
+%
+%     \vfill
+%
+%     \begin{theorem}[Объем симплекса]
+%     Объем $n$-мерного симплекса с высотой $h$ и $(n-1)$-мерным объемом основания $V_{n-1}$ вычисляется по рекуррентной формуле:
+%     \[ V_n = \frac{1}{n} h V_{n-1} \]
+%     Для правильного симплекса в $\mathbb{R}^n$ с ребром 1: $V_n = \frac{1}{n!} \sqrt{\frac{n+1}{2^n}}$.
+%     \end{theorem}
+% \end{frame}
+
+% Слайд 4: Выпуклая геометрия
+\begin{frame}{Выпуклая геометрия}
+	\begin{block}{Теорема Радона}
+            Множество из $\ge n+2$ точек в $\mathbb{R}^n$ можно разбить на два подмножества, выпуклые оболочки которых пересекаются.
+    \end{block}
+
+    \vfill
+
+    \begin{block}{Теорема Хелли}
+            Если каждые $n+1$ множеств из семейства замкнутых выпуклых множеств в $\mathbb{R}^n$ имеют общую точку, то всё семейство имеет общую точку.
+    \end{block}
+\end{frame}
+
+% Слайд 5: Геометрия Лобачевского
+\begin{frame}{Геометрия Лобачевского}
+    \begin{itemize}
+        \item \textbf{Сумма углов треугольника:} Всегда меньше $\pi$.
+        \item \textbf{Площадь треугольника:} Прямо пропорциональна его дефекту:
+        \[ S = \pi - (\alpha + \beta + \gamma) \]
+        \item \textbf{Теорема о равенстве:} Если углы двух треугольников соответственно равны, то эти треугольники равны (в геометрии Лобачевского не существует подобных, но не равных фигур).
+    \end{itemize}
+
+    \vfill
+	\begin{center}
+				\includegraphics[width=0.45\textwidth]{photo_2023-03-25_22-52-40.jpg} % ширина 60% от ширины текста
+	\end{center}
+\end{frame}
+
+% Слайд 6: Коники (Кривые второго порядка)
+\begin{frame}{Коники}
+    \begin{theorem}[Паскаля]
+    Если шестиугольник вписан в конику (эллипс, параболу или гиперболу), то точки пересечения трех пар противоположных сторон лежат на одной прямой.
+    \end{theorem}
+
+    \vfill
+	
+	\begin{columns}[T] % Выравнивание содержимого колонок по верхнему краю
+        \begin{column}{0.4\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{geogebra.png}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{geogebra3.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Прямая Эйлера}
+    \begin{alertblock}{Прямая Эйлера (НЕВЕРНО!)}
+    В любом треугольнике центр тяжести ($M$), центр описанной окружности ($O$) и ортоцентр ($H$) лежат на одной прямой. Причем $M$ делит отрезок $OH$ в отношении $1:2$.
+    \end{alertblock}
+
+    \vfill
+
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{geogebra2.png}
+	\end{center}
+\end{frame}
+
+% Слайд 8: Теоремы Чевы и Менелая
+\begin{frame}{Теоремы Чевы и Менелая}
+    \begin{alertblock}{Критерий пересечения/принадлежности одной прямой}
+    Отрезки пересекаются в одной точке(три точки принадлежат одной прямой) тогда и только тогда, когда
+	$$\frac{\sh AC_1}{\sh C_1 B} \cdot \frac{\sh BA_1}{\sh A_1 C} \cdot \frac{\sh CB_1}{\sh B_1 A} = 1.$$
+    \end{alertblock}
+	
+	\vfill
+	\begin{columns}[T] % Выравнивание содержимого колонок по верхнему краю
+        \begin{column}{0.4\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{geogebra4.png}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{geogebra5.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Слайд: Основные теоремы о квадриках
+% \begin{frame}{Основные теоремы о квадриках}
+%     \begin{theorem}[Аффинная классификация]
+%         Уравнение квадрики в $\mathbb{R}^n$ аффинными заменами координат приводится к одной из нормальных форм:
+%         \[
+%           x_1^2 + \ldots + x_k^2 - x_{k+1}^2 - \ldots - x_r^2 = \varepsilon,
+%           \quad \varepsilon \in \{0, 1\},
+%         \]
+%         либо к параболической форме $x_1^2 + \ldots - x_r^2 = 2x_{r+1}$.
+%     \end{theorem}
+%
+%     \vfill
+%
+%     \begin{columns}
+%         \begin{column}{0.5\textwidth}
+%             \begin{block}{Цилиндрическая квадрика}
+%                 Квадрика цилиндрическая $\iff$
+%                 \[
+%                   \det\!\begin{pmatrix} A & b \\ b^\top & c \end{pmatrix} = 0
+%                   \;\text{ и }\;
+%                   \det A = 0.
+%                 \]
+%             \end{block}
+%         \end{column}
+%         \begin{column}{0.5\textwidth}
+%             \begin{block}{Параболоид}
+%                 Квадрика есть параболоид $\iff$
+%                 \[
+%                   \det A = 0, \quad
+%                   \det\!\begin{pmatrix} A & b \\ b^\top & c \end{pmatrix} \ne 0.
+%                 \]
+%             \end{block}
+%         \end{column}
+%     \end{columns}
+%
+%     \vfill
+%
+%     \begin{block}{Вершины описанных параллелепипедов}
+%         Все вершины прямоугольных параллелепипедов, описанных вокруг эллипсоида $\sum x_i^2/a_i^2 = 1$, лежат на сфере радиуса $\sqrt{a_1^2 + \cdots + a_n^2}$.
+%     \end{block}
+% \end{frame}
+
+% Слайд: Теоремы из алгебры
+\begin{frame}{Теоремы из алгебры (группы симметрий)}
+    \begin{theorem}[Структура групп правильных многогранников]
+        Группы вращений правильных многогранников вкладываются в группы перестановок:
+        \begin{itemize}
+            \item \textbf{Тетраэдр} ($12$ вращений) $\cong A_4$ — чётные перестановки 4 элементов.
+            \item \textbf{Куб/Октаэдр} ($24$ вращения) $\cong S_4$ — перестановки 4 диагоналей куба.
+            \item \textbf{Додекаэдр/Икосаэдр} ($60$ вращений) $\cong A_5$ — чётные перестановки 5 элементов.
+        \end{itemize}
+    \end{theorem}
+
+    \vfill
+
+    \begin{columns}
+        \begin{column}{0.4\textwidth}
+            \begin{block}{Теорема Кэли}
+                Всякая конечная группа порядка $n$ вкладывается в группу перестановок $S_n$.
+            \end{block}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \begin{block}{Критерий изоморфизма $\mathbb{Z}_{kn}$}
+                $\mathbb{Z}_k \oplus \mathbb{Z}_n \cong \mathbb{Z}_{kn}$
+                тогда и только тогда, когда
+                $\gcd(k, n) = 1$.
+            \end{block}
+        \end{column}
+    \end{columns}
+
+    \begin{alertblock}{Некоммутативность}
+        При $n > 2$ группа изометрий правильного $n$-угольника и группа перестановок $S_n$ ($n > 2$) некоммутативны.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Теоремы, связанные с топологией}
+    \begin{block}{Обобщённая эйлерова характеристика}
+    Для $n$-мерного многогранника:
+    \[ \sum_{i=0}^{n} (-1)^i f_i = 1 + (-1)^n \]
+    где $f_i$ — число $i$-мерных граней ($f_n = 1$ — само тело).
+    \end{block}
+
+    \begin{itemize}
+        \item Дополнение круга в $\mathbb{R}P^2$ — лист Мёбиуса.
+        \item $\mathbb{R}P^3 \cong SO(3)$.
+		\item Однополостный гиперболоид в $\mathbb{R}P^3$ диффеоморфен тору.
+        \item Квадрика в $\mathbb{C}P^3$ диффеоморфна $S^2 \times S^2$.
+    \end{itemize}
+\end{frame}
+
+% Финальный слайд с QR-кодом
+\begin{frame}{Репозиторий}
+    \centering
+    \qrcode[height=5.2cm]{https://github.com/Eyjafja/PrasolovGeometry}
+    
+    \vspace{0.8em}
+    \large \textbf{Сборник задач Прасолова}
+    
+    \small \url{https://github.com/Eyjafja/PrasolovGeometry}
+\end{frame}
+
+
+
+\end{document}
